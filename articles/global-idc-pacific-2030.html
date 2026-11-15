@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球 IDC（IT 容量）· 太平洋视角 · 2025–2030 — Livius's Tech Pulse</title>
+<meta name="description" content="2026 年底全球 IT 容量约 136 GW，美国 63 GW、中国 31 GW；2028 年是分水岭，约 60 GW 规划仍待审批。附东南亚三国（泰国/印尼/马来西亚）交叉核对。">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#070b11; --panel:#0f1720; --panel-2:#121c26; --line:#1e2f40;
+    --text:#e6edf5; --muted:#8aa0b4;
+    --cyan:#22d3ee; --amber:#f59e0b; --violet:#8b5cf6;
+    --red:#ef4444; --green:#34d399; --slate:#64748b; --gold:#d4a853;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  /* 站点导航，与其他文章页一致 */
+  .top{position:sticky;top:0;z-index:100;background:rgba(7,11,17,.94);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1320px;margin:0 auto;height:52px;display:flex;align-items:center;
+    justify-content:space-between;padding:0 22px}
+  .top a{font-size:13.5px;color:#8aa0b4;transition:.2s}
+  .top a:hover{color:var(--gold)}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:30px 22px 60px}
+  header{margin-bottom:26px}
+  h1{font-size:clamp(22px,3.2vw,34px);font-weight:700;letter-spacing:.5px;
+    background:linear-gradient(90deg,#22d3ee,#34d399 40%,#f59e0b 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px;margin-top:8px}
+  .sub b{color:var(--text);font-weight:600}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .kpi{background:linear-gradient(160deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+    position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:.8}
+  .kpi.amber::after{background:linear-gradient(90deg,var(--amber),var(--red))}
+  .kpi-label{font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+  .kpi-value{font-size:32px;font-weight:750;margin:6px 0 2px;
+    font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi-value span{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
+  .kpi-note{font-size:11.5px;color:#6b8299;line-height:1.45}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:20px 20px 14px;margin-bottom:20px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  h2{font-size:16.5px;font-weight:650;letter-spacing:.2px}
+  .badge{font-size:11.5px;color:var(--muted);border:1px solid var(--line);
+    background:rgba(34,211,238,.06);padding:3px 10px;border-radius:20px;white-space:nowrap}
+  .chart{width:100%}
+  .lead{font-size:13.5px;color:#c3d2e0;margin:8px 0 14px;max-width:900px}
+
+  .legend-focus{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 12px;
+    padding:10px 14px;background:rgba(18,28,38,.7);border:1px solid var(--line);border-radius:10px}
+  .legend-focus .item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#c3d2e0}
+  .legend-focus .dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px currentColor}
+  .legend-focus b{color:#fff;font-weight:650;margin-left:2px}
+
+  .region-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 22px;
+    margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+  .region-row{display:flex;align-items:center;gap:9px;font-size:12.5px}
+  .region-name{width:70px;color:#b9c9d8;flex-shrink:0;display:flex;align-items:center;gap:6px}
+  .region-name .tag{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+  .region-bar{flex:1;height:6px;background:#16222e;border-radius:3px;overflow:hidden}
+  .region-fill{height:100%;border-radius:3px}
+  .region-val{width:72px;text-align:right;color:var(--muted);
+    font-variant-numeric:tabular-nums;flex-shrink:0}
+
+  .grid-2{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+
+  /* 东南亚三国 */
+  .sea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 6px}
+  .sea-card{display:block;background:linear-gradient(165deg,#101b26,#0d151d);
+    border:1px solid var(--line);border-radius:12px;padding:16px;
+    transition:border-color .2s,transform .2s}
+  .sea-card:hover{border-color:#2f5470;transform:translateY(-2px)}
+  .sea-card .flag{font-size:18px}
+  .sea-card h3{font-size:15px;font-weight:700;margin:6px 0 10px;display:flex;
+    align-items:center;gap:8px}
+  .sea-card .row{display:flex;justify-content:space-between;font-size:12.5px;
+    padding:5px 0;border-top:1px dashed rgba(30,47,64,.8)}
+  .sea-card .row span:first-child{color:var(--muted)}
+  .sea-card .row b{font-variant-numeric:tabular-nums}
+  .sea-card .go{margin-top:12px;font-size:12px;color:var(--cyan)}
+  .sea-num{color:var(--green)}
+  .sea-num.amber{color:var(--amber)}
+
+  table.cmp{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:12.5px}
+  table.cmp th,table.cmp td{padding:9px 10px;border-bottom:1px solid rgba(30,47,64,.8);
+    text-align:left;vertical-align:top}
+  table.cmp th{color:#8aa0b4;font-weight:600;font-size:11.5px;letter-spacing:.3px;
+    background:rgba(18,28,38,.6)}
+  table.cmp td b{color:#fff;font-variant-numeric:tabular-nums}
+  table.cmp tr:last-child td{border-bottom:none}
+
+  .warn{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.28);
+    border-radius:10px;padding:14px 16px;margin:16px 0;font-size:13px;color:#e8dcc8}
+  .warn b{color:var(--amber)}
+
+  .notes{list-style:none;display:grid;gap:11px}
+  .notes li{font-size:13.5px;color:#c3d2e0;padding-left:20px;position:relative}
+  .notes li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;
+    border-radius:2px;background:var(--cyan);transform:rotate(45deg)}
+  .notes li.amber::before{background:var(--amber)}
+  .notes li.red::before{background:var(--red)}
+  .notes li.green::before{background:var(--green)}
+  .notes b{color:#fff;font-weight:650}
+  .notes .hl{color:var(--cyan);font-weight:650}
+
+  .more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  .more a{background:rgba(18,28,38,.7);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;font-size:13px;color:#c3d2e0;transition:.2s}
+  .more a:hover{border-color:#2f5470;color:#fff}
+  .more a small{display:block;color:#6b8299;font-size:11.5px;margin-top:4px}
+
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:11.5px;color:#5f778c;line-height:1.75}
+  footer b{color:#8299ad}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:#7d95aa;font-size:12px;outline:none}
+  summary:hover{color:var(--cyan)}
+  .map-fallback{display:flex;align-items:center;justify-content:center;height:100%;
+    color:var(--muted);font-size:13px;text-align:center;padding:20px}
+
+  @media (max-width:980px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid-2{grid-template-columns:1fr}
+    .region-list{grid-template-columns:repeat(2,1fr)}
+    .sea-grid,.more{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:22px 14px 40px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi{padding:14px}.kpi-value{font-size:25px}
+    .region-list{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in"><a href="../">← 全部文章</a><a href="../../">首页</a></div></div>
+
+<div class="wrap">
+
+  <header>
+    <h1>全球 IDC（IT 容量）· 太平洋视角</h1>
+    <p class="sub">2025–2030 · 增长趋势 · 区域格局 · <b>已获批 / 在建</b> 与 <b>待审批 / 规划</b> 项目拆解</p>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">2026 年底全球累计 IT 容量</div>
+      <div class="kpi-value">136<span>GW</span></div>
+      <div class="kpi-note">摩根士丹利口径；SemiAnalysis 估计 113 GW</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">2026 年全球新增</div>
+      <div class="kpi-value">25<span>GW</span></div>
+      <div class="kpi-note">高盛 / SemiAnalysis 一致；美国占最大份额</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">2030 年累计（基准–乐观）</div>
+      <div class="kpi-value">273<span>–316 GW</span></div>
+      <div class="kpi-note">高盛 273 GW；摩根士丹利 316 GW</div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-label">规划项目中待审批 / 延期风险</div>
+      <div class="kpi-value">60<span>GW</span></div>
+      <div class="kpi-note">Susquehanna：148 GW 规划中约 40% 待审批</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>年度新增与累计 IT 容量</h2>
+      <span class="badge">IT 容量口径 · GW · 2025–2030</span>
+    </div>
+    <div id="trendChart" class="chart" style="height:460px"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>全球分布 · 太平洋居中 · 2026 年底 IT 容量</h2>
+      <span class="badge">可拖拽 / 缩放 · 重点区域已高亮</span>
+    </div>
+    <div class="legend-focus">
+      <div class="item"><span class="dot" style="color:#22d3ee;background:#22d3ee"></span>中国 <b>31 GW</b></div>
+      <div class="item"><span class="dot" style="color:#34d399;background:#34d399"></span>东南亚 <b>3 GW</b></div>
+      <div class="item"><span class="dot" style="color:#a78bfa;background:#a78bfa"></span>日韩 <b>9 GW</b></div>
+      <div class="item"><span class="dot" style="color:#f59e0b;background:#f59e0b"></span>美国 <b>63 GW</b></div>
+    </div>
+    <div id="mapChart" class="chart" style="height:540px"></div>
+    <div id="regionList" class="region-list"></div>
+  </section>
+
+  <!-- ===== 新增：东南亚三国交叉核对 ===== -->
+  <section class="card" id="sea">
+    <div class="card-head">
+      <h2>东南亚：地图上那 3 GW 拆开看</h2>
+      <span class="badge">IT 负载口径 · 存量 vs 管道</span>
+    </div>
+    <p class="lead">地图把东南亚合并成 3 GW。拆成三个国家之后会发现两件事：<b>存量确实只有这么多，但管道是存量的四倍以上</b>；而每个国家卡住的都不是钱，是电。</p>
+
+    <div class="sea-grid">
+      <a class="sea-card" href="thailand-idc-deep-report.html">
+        <div class="flag">🇹🇭</div>
+        <h3>泰国 <span style="font-size:11.5px;color:#6b8299;font-weight:400">CAGR 30.6%</span></h3>
+        <div class="row"><span>IT 负载 2025</span><b>0.77 GW</b></div>
+        <div class="row"><span>IT 负载 2030E</span><b class="sea-num">2.93 GW</b></div>
+        <div class="row"><span>市场规模</span><b>18.9 → 49 亿美元</b></div>
+        <div class="row"><span>BOI 已批 38 项目</span><b>2,066 MW</b></div>
+        <div class="go">深读报告 →</div>
+      </a>
+
+      <a class="sea-card" href="indonesia-idc-deep-report.html">
+        <div class="flag">🇮🇩</div>
+        <h3>印尼 <span style="font-size:11.5px;color:#6b8299;font-weight:400">CAGR 13.7%</span></h3>
+        <div class="row"><span>市场规模 2025</span><b>16.1 亿美元</b></div>
+        <div class="row"><span>2031E</span><b class="sea-num">34.8 亿美元</b></div>
+        <div class="row"><span>现有并网接入</span><b class="sea-num amber">1,990.5 MVA</b></div>
+        <div class="row"><span>2034 电力管道</span><b>25,297 MW</b></div>
+        <div class="go">深读报告 →</div>
+      </a>
+
+      <a class="sea-card" href="malaysia-datacenter-deep-report.html">
+        <div class="flag">🇲🇾</div>
+        <h3>马来西亚 <span style="font-size:11.5px;color:#6b8299;font-weight:400">CAGR 19.6%</span></h3>
+        <div class="row"><span>柔佛运营 IT</span><b>1,110 MW</b></div>
+        <div class="row"><span>在建</span><b>602 MW</b></div>
+        <div class="row"><span>管道</span><b class="sea-num">8,542 MW</b></div>
+        <div class="row"><span>2031 市场规模</span><b>160.2 亿美元</b></div>
+        <div class="go">深读报告 →</div>
+      </a>
+    </div>
+
+    <table class="cmp">
+      <thead>
+        <tr><th>口径</th><th>泰国</th><th>印尼</th><th>马来西亚</th><th>能不能加总</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>存量（IT 负载）</b></td><td>0.77 GW（2025）</td><td>未单列（运营商存量约几十 MW 级）</td><td>1.11 GW（2026H1）</td><td>✅ 可以，合计约 1.9–2.2 GW</td></tr>
+        <tr><td><b>已批 / 在建</b></td><td>2,066 MW（BOI 38 项目）</td><td>—</td><td>602 MW 在建</td><td>⚠️ 部分重叠，需逐项目核</td></tr>
+        <tr><td><b>管道（规划）</b></td><td>2.93 GW（2030E）</td><td>25,297 MW（2034 <b>电力</b>管道）</td><td>8,542 MW</td><td>❌ 不能，印尼那个是电力不是 IT</td></tr>
+        <tr><td><b>真正的约束</b></td><td>电力申请 35 GW，接近全国 40 GW 峰值；PDP 只给 8.8 GW 配套</td><td>并网：2027–28 要集中接入 6,884 / 7,798 MW</td><td>2027 年电力硬约束</td><td>三国卡点一致：<b>不是钱，是电</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <b>口径提醒（引用前必读）</b><br>
+      ① 地图上的「东南亚 3 GW」是 <b>2026 年存量 IT 负载</b>；三国的 8,542 MW / 2,933 MW / 25,297 MW 是 <b>管道或电力口径</b>，两者差 4 倍以上，不能相减也不能相加。<br>
+      ② 印尼的 25,297 MW 是 <b>2034 年电力管道</b>，不是 IT 容量——按 IT 负载通常低于设施容量 30–40% 换算，实际可部署算力远小于这个数。<br>
+      ③ 泰国 2,066 MW 是 BOI 已批准项目合计，与 2030 年 2.93 GW 的预测存在重叠，不是两个独立增量。
+    </div>
+
+    <div class="more">
+      <a href="thailand-idc-timeline-2026-2031.html">泰国 · 时间线 2026–2031<small>逐年投运与电力节点</small></a>
+      <a href="indonesia-idc-timeline-2025-2030.html">印尼 · 时间线 2025–2030<small>并网节奏与项目清单</small></a>
+      <a href="malaysia-datacenter-timeline-2026-2031.html">马来西亚 · 时间线 2026–2031<small>柔佛项目与电力约束</small></a>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h2>已获批 / 在建 vs 待审批</h2>
+        <span class="badge">基准情景 · 年度新增拆解</span>
+      </div>
+      <div id="splitChart" class="chart" style="height:340px"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>风险情景：延期与取消</h2>
+        <span class="badge">2028–2030 · 分年度</span>
+      </div>
+      <div id="cancelChart" class="chart" style="height:340px"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>关键结论</h2></div>
+    <ul class="notes">
+      <li><b>存量高度集中：</b>2026 年底全球 IT 容量约 <span class="hl">136 GW</span>，美国一国约 <span class="hl">63 GW（46%）</span>，中国约 <span class="hl">31 GW（23%）</span>，两者合计接近七成。</li>
+      <li class="green"><b>亚太环太平洋：</b>中国 + 东南亚 + 日韩合计约 <span class="hl">43 GW</span>，是美国之外最大的容量板块，也是美国供给缺口的主要承接方向。</li>
+      <li class="green"><b>东南亚的真实体量：</b>存量约 3 GW，但泰马印尼三国的管道合计已远超存量——<span class="hl">增长几乎全部发生在「还没通电」的部分</span>。</li>
+      <li class="amber"><b>2027 年是投运峰值年，但预测分歧最大：</b>高盛 / 大摩约 <span class="hl">32 GW</span> 新增，SemiAnalysis 给出中国以外 <span class="hl">51.2 GW</span> 的乐观值，其中约 11.9 GW 仍处规划状态。</li>
+      <li class="amber"><b>2028 年是分水岭：</b>2027 年及以前投运的项目多数已获批，监管冲击有限；<span class="hl">2028–2030 年</span>规划中仍处审批阶段的部分，才是「被影响 GW」的主要来源。</li>
+      <li class="red"><b>风险量级：</b>Susquehanna 最坏情景下 2028–2030 年约 <span class="hl">12 GW</span> 项目可能被直接取消（占全部规划的 8%）；大摩测算得州 + 俄亥俄约 <span class="hl">12.4 GW</span> 面临延期；瑞银认为美国 2028 年约 <span class="hl">30%</span> 计划新增可能受暂停影响。</li>
+      <li><b>供给受限 ≠ 需求消失：</b>成本上升 10%–20% 的同时，可交付算力变少，现有算力持有者的定价权反而可能上升。上游 GPU / 光模块的砍单与 EPS 下修，是更值得跟踪的传导信号。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <b>数据来源：</b>高盛、摩根士丹利、SemiAnalysis、Susquehanna、瑞银、Cushman &amp; Wakefield、Sightline / BlueMatrix、IDCA、彭博；东南亚三国数据来自本站深读报告（BOI、印尼能矿部与运营商披露、柔佛州规划文件等）。
+    <details>
+      <summary>口径说明（点击展开）</summary>
+      <div style="margin-top:8px">
+        · <b>IT 容量</b>：只计交付给服务器 / 网络设备的电力，通常比设施容量低 30%–40%。本页增长与分布数据以 IT 容量为主。<br>
+        · <b>设施容量</b>：包含冷却、配电等全部基础设施的用电能力，Cushman &amp; Wakefield 的存量与规划数据（68.6 GW 运营、219 GW 计划）使用此口径。<br>
+        · <b>太平洋视角地图</b>：已将美洲经度 +360° 平移，使太平洋居中；地图上中国位于左侧、美国位于右侧，地理关系不变。<br>
+        · 地图气泡大小为示意性缩放，区域分组（如「欧洲」「东南亚」「拉美」）为估算归并值，用于呈现格局，不代表官方统计。
+      </div>
+    </details>
+  </footer>
+</div>
+
+<script>
+const YEARS      = ['2025','2026','2027','2028','2029','2030'];
+const CUM_BASE   = [103, 128, 160, 193, 230, 273];
+const CUM_HIGH   = [105, 136, 188, 230, 270, 316];
+const ADD_APPROVED = [null, 21, 24, 23, 26, 30];
+const ADD_PENDING  = [null,  4,  8, 10, 11, 13];
+
+const MAP_DATA = [
+  { name:'美国',      lng:262, lat:39,  value:63, focus:true,  color:'#f59e0b' },
+  { name:'中国',      lng:104, lat:35,  value:31, focus:true,  color:'#22d3ee' },
+  { name:'日本',      lng:138, lat:36,  value:6,  focus:true,  color:'#a78bfa' },
+  { name:'韩国',      lng:127.5, lat:36, value:3, focus:true,  color:'#a78bfa' },
+  { name:'东南亚',    lng:105, lat:5,   value:3,  focus:true,  color:'#34d399' },
+  { name:'欧洲',      lng:10,  lat:50,  value:10, focus:false, color:'#64748b' },
+  { name:'加拿大',    lng:254, lat:56,  value:4,  focus:false, color:'#64748b' },
+  { name:'印度',      lng:78,  lat:22,  value:4,  focus:false, color:'#64748b' },
+  { name:'中东',      lng:45,  lat:25,  value:4,  focus:false, color:'#64748b' },
+  { name:'澳大利亚',  lng:134, lat:-25, value:3,  focus:false, color:'#64748b' },
+  { name:'拉美',      lng:302, lat:-15, value:3,  focus:false, color:'#64748b' },
+  { name:'非洲及其他',lng:20,  lat:5,   value:2,  focus:false, color:'#64748b' }
+];
+
+const FUNNEL = [
+  { name:'全部规划（AI 训练类）', value:148, color:'#475569' },
+  { name:'已获批 / 在建',        value:88,  color:'#22d3ee' },
+  { name:'待审批',               value:60,  color:'#f59e0b' },
+  { name:'最坏情景：取消',       value:12,  color:'#ef4444' }
+];
+
+const CANCEL_YEARS = ['2028','2029','2030'];
+const SUSQ_CANCEL  = [5, 4, 3];
+const MS_DELAY     = [4.9, 3.8, 3.7];
+
+const TOOLTIP_STYLE = {
+  backgroundColor:'rgba(12,19,27,.96)', borderColor:'#1e2f40', borderWidth:1,
+  textStyle:{ color:'#e6edf5', fontSize:12 },
+  extraCssText:'border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);'
+};
+
+function initTrend(){
+  const chart = echarts.init(document.getElementById('trendChart'));
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip: Object.assign({ trigger:'axis', axisPointer:{ type:'shadow' },
+      formatter: params => {
+        let s = `<b style="font-size:13px">${params[0].axisValue} 年</b><br/>`;
+        params.forEach(p => { if (p.value==null) return;
+          s += `${p.marker}${p.seriesName}：<b>${p.value} GW</b><br/>`; });
+        return s;
+      }}, TOOLTIP_STYLE),
+    legend:{ top:0, right:0, itemWidth:12, itemHeight:8, itemGap:16,
+      textStyle:{ color:'#8aa0b4', fontSize:12 } },
+    grid:{ left:56, right:66, top:52, bottom:40 },
+    xAxis:{ type:'category', data:YEARS,
+      axisLine:{ lineStyle:{ color:'#1e2f40' } }, axisTick:{ show:false },
+      axisLabel:{ color:'#8aa0b4', fontSize:12 } },
+    yAxis:[
+      { type:'value', name:'年度新增 (GW)',
+        nameTextStyle:{ color:'#8aa0b4', fontSize:11, padding:[0,0,6,0] },
+        axisLine:{ show:false }, axisTick:{ show:false },
+        axisLabel:{ color:'#8aa0b4', fontSize:11 },
+        splitLine:{ lineStyle:{ color:'rgba(30,47,64,.65)' } } },
+      { type:'value', name:'累计容量 (GW)',
+        nameTextStyle:{ color:'#8aa0b4', fontSize:11, padding:[0,0,6,0] },
+        axisLine:{ show:false }, axisTick:{ show:false },
+        axisLabel:{ color:'#8aa0b4', fontSize:11 }, splitLine:{ show:false } }
+    ],
+    series:[
+      { name:'已获批 / 在建', type:'bar', stack:'total', barWidth:'46%',
+        data: ADD_APPROVED, itemStyle:{ color:'#22d3ee', borderRadius:[3,3,0,0] },
+        emphasis:{ itemStyle:{ color:'#67e8f9' } } },
+      { name:'待审批 / 规划', type:'bar', stack:'total', barWidth:'46%',
+        data: ADD_PENDING, itemStyle:{ color:'#f59e0b', borderRadius:[3,3,0,0] },
+        emphasis:{ itemStyle:{ color:'#fbbf24' } } },
+      { name:'累计 · 基准情景', type:'line', yAxisIndex:1,
+        data: CUM_BASE, smooth:true, symbol:'circle', symbolSize:7,
+        lineStyle:{ width:2.6, color:'#8b5cf6' },
+        itemStyle:{ color:'#8b5cf6', borderColor:'#0f1720', borderWidth:2 },
+        areaStyle:{ color: new echarts.graphic.LinearGradient(0,0,0,1,[
+          { offset:0, color:'rgba(139,92,246,.22)' },
+          { offset:1, color:'rgba(139,92,246,0)' }]) } },
+      { name:'累计 · 乐观情景', type:'line', yAxisIndex:1,
+        data: CUM_HIGH, smooth:true, symbol:'none',
+        lineStyle:{ width:2, color:'#8b5cf6', type:'dashed', opacity:.55 } }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+}
+
+function shiftGeoJSON(json){
+  function shiftRing(ring){ return ring.map(([lng, lat]) => [lng < 0 ? lng + 360 : lng, lat]); }
+  json.features.forEach(f => {
+    const g = f.geometry; if (!g) return;
+    if (g.type === 'Polygon') { g.coordinates = g.coordinates.map(shiftRing); }
+    else if (g.type === 'MultiPolygon') { g.coordinates = g.coordinates.map(poly => poly.map(shiftRing)); }
+  });
+  return json;
+}
+
+function initMap(worldJson){
+  const el = document.getElementById('mapChart');
+  const shifted = shiftGeoJSON(worldJson);
+  echarts.registerMap('world360', shifted);
+  const chart = echarts.init(el);
+
+  const focusData = MAP_DATA.filter(d => d.focus).map(d => ({
+    name: d.name, value: [d.lng, d.lat, d.value], itemStyle: { color: d.color } }));
+  const otherData = MAP_DATA.filter(d => !d.focus).map(d => ({
+    name: d.name, value: [d.lng, d.lat, d.value], itemStyle: { color: d.color } }));
+
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip: Object.assign({ trigger:'item',
+      formatter: p => {
+        if (!p.value) return p.name;
+        const pct = ((p.value[2] / 136) * 100).toFixed(1);
+        const focusTag = p.seriesName === '重点关注' ? ' <span style="color:#22d3ee">●</span>' : '';
+        return `<b style="font-size:13px">${p.name}${focusTag}</b><br/>` +
+               `IT 容量：<b style="color:${p.color || '#22d3ee'}">${p.value[2]} GW</b><br/>` +
+               `占全球：${pct}%`;
+      }}, TOOLTIP_STYLE),
+    geo:{ map:'world360', center:[195, 15], zoom:1.32, roam:true,
+      scaleLimit:{ min:0.8, max:7 },
+      itemStyle:{ areaColor:'#13212f', borderColor:'#26445e', borderWidth:0.6 },
+      emphasis:{ itemStyle:{ areaColor:'#1c3348' }, label:{ show:false } },
+      select:{ disabled:true } },
+    series:[
+      { name:'重点关注', type:'effectScatter', coordinateSystem:'geo', data: focusData,
+        symbolSize: v => 10 + Math.sqrt(v[2]) * 4.2,
+        rippleEffect:{ brushType:'stroke', scale:2.8, period:4.5 },
+        itemStyle:{ color: p => (p.data && p.data.itemStyle && p.data.itemStyle.color) || '#22d3ee',
+          shadowBlur:20, shadowColor:'rgba(255,255,255,.25)' },
+        label:{ show:true, position:'right',
+          formatter: p => `{n|${p.name}}  {v|${p.value[2]} GW}`,
+          rich:{ n:{ color:'#e6edf5', fontSize:12, fontWeight:700,
+                    textBorderColor:'#070b11', textBorderWidth:3 },
+                 v:{ color:'#22d3ee', fontSize:11.5, fontWeight:650,
+                    textBorderColor:'#070b11', textBorderWidth:3 } } },
+        zlevel:3 },
+      { name:'其他区域', type:'scatter', coordinateSystem:'geo', data: otherData,
+        symbolSize: v => 6 + Math.sqrt(v[2]) * 2.8,
+        itemStyle:{ color:'#475569', opacity:.72, borderColor:'#1e2f40', borderWidth:1 },
+        label:{ show:true, position:'right', formatter: p => p.name,
+          color:'#64748b', fontSize:9.5,
+          textBorderColor:'#070b11', textBorderWidth:2 },
+        zlevel:1 }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+}
+
+function loadMap(){
+  const el = document.getElementById('mapChart');
+  el.innerHTML = '<div class="map-fallback">正在加载全球地图数据…</div>';
+  fetch('https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/world.json')
+    .then(r => { if(!r.ok) throw new Error('network'); return r.json(); })
+    .then(json => { el.innerHTML=''; initMap(json); })
+    .catch(() => {
+      el.innerHTML = '<div class="map-fallback">地图底图加载失败（CDN 不可达）。<br>请检查网络后刷新，或参考下方区域占比列表。</div>';
+    });
+}
+
+function initSplit(){
+  const chart = echarts.init(document.getElementById('splitChart'));
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip: Object.assign({ trigger:'axis', axisPointer:{ type:'shadow' },
+      formatter: p => {
+        const d = p[0]; const pct = ((d.value / 148) * 100).toFixed(1);
+        return `<b>${d.name}</b><br/>容量：<b style="color:#22d3ee">${d.value} GW</b><br/>占全部规划：${pct}%`;
+      }}, TOOLTIP_STYLE),
+    grid:{ left:168, right:74, top:24, bottom:30 },
+    xAxis:{ type:'value', max:165, axisLine:{ show:false }, axisTick:{ show:false },
+      axisLabel:{ color:'#8aa0b4', fontSize:11 },
+      splitLine:{ lineStyle:{ color:'rgba(30,47,64,.6)' } } },
+    yAxis:{ type:'category', inverse:true, data: FUNNEL.map(d => d.name),
+      axisLine:{ lineStyle:{ color:'#1e2f40' } }, axisTick:{ show:false },
+      axisLabel:{ color:'#b9c9d8', fontSize:12 } },
+    series:[{ type:'bar', barWidth:'52%',
+      data: FUNNEL.map(d => ({ value: d.value,
+        itemStyle:{ color: new echarts.graphic.LinearGradient(0,0,1,0,[
+          { offset:0, color:d.color }, { offset:1, color:d.color+'99' }]),
+          borderRadius:[0,5,5,0] } })),
+      label:{ show:true, position:'right',
+        formatter: p => `{v|${p.value} GW}  {p|${((p.value/148)*100).toFixed(0)}%}`,
+        rich:{ v:{ color:'#e6edf5', fontSize:12, fontWeight:650 },
+               p:{ color:'#7d95aa', fontSize:11 } } } }]
+  });
+  window.addEventListener('resize', () => chart.resize());
+}
+
+function initCancel(){
+  const chart = echarts.init(document.getElementById('cancelChart'));
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip: Object.assign({ trigger:'axis', axisPointer:{ type:'shadow' },
+      formatter: params => {
+        let s = `<b>${params[0].axisValue} 年</b><br/>`;
+        params.forEach(p => { s += `${p.marker}${p.seriesName}：<b>${p.value} GW</b><br/>`; });
+        return s;
+      }}, TOOLTIP_STYLE),
+    legend:{ top:0, right:0, itemWidth:12, itemHeight:8,
+      textStyle:{ color:'#8aa0b4', fontSize:11.5 } },
+    grid:{ left:50, right:22, top:56, bottom:34 },
+    xAxis:{ type:'category', data:CANCEL_YEARS,
+      axisLine:{ lineStyle:{ color:'#1e2f40' } }, axisTick:{ show:false },
+      axisLabel:{ color:'#8aa0b4', fontSize:12 } },
+    yAxis:{ type:'value', name:'GW',
+      nameTextStyle:{ color:'#8aa0b4', fontSize:11 },
+      axisLine:{ show:false }, axisTick:{ show:false },
+      axisLabel:{ color:'#8aa0b4', fontSize:11 },
+      splitLine:{ lineStyle:{ color:'rgba(30,47,64,.6)' } } },
+    series:[
+      { name:'Susquehanna · 最坏情景取消', type:'bar', barWidth:'30%', barGap:'20%',
+        data: SUSQ_CANCEL, itemStyle:{ color:'#ef4444', borderRadius:[4,4,0,0] },
+        label:{ show:true, position:'top', color:'#fca5a5', fontSize:11 } },
+      { name:'大摩 · 得州+俄亥俄延期', type:'bar', barWidth:'30%',
+        data: MS_DELAY, itemStyle:{ color:'#f59e0b', borderRadius:[4,4,0,0] },
+        label:{ show:true, position:'top', color:'#fcd34d', fontSize:11 } }
+    ]
+  });
+  window.addEventListener('resize', () => chart.resize());
+}
+
+function renderRegionList(){
+  const total = MAP_DATA.reduce((s,d) => s + d.value, 0);
+  const focusNames = ['中国','东南亚','日本','韩国','美国'];
+  const sorted = [...MAP_DATA].sort((a,b) => b.value - a.value);
+  document.getElementById('regionList').innerHTML = sorted.map(d => {
+    const pct = (d.value / total) * 100;
+    const isFocus = focusNames.includes(d.name);
+    const color = d.focus ? d.color : '#475569';
+    const nameTag = isFocus ? `<span class="tag" style="background:${color}"></span>` : '';
+    return `<div class="region-row">
+      <span class="region-name">${nameTag}${d.name}</span>
+      <div class="region-bar"><div class="region-fill" style="width:${pct}%;background:linear-gradient(90deg,${color},${color}88)"></div></div>
+      <span class="region-val">${d.value} GW · ${pct.toFixed(1)}%</span>
+    </div>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTrend(); initSplit(); initCancel(); renderRegionList(); loadMap();
+});
+</script>
+</body>
+</html>
