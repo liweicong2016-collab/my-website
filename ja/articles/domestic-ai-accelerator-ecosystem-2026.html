@@ -211,12 +211,12 @@ footer a:hover{text-decoration:underline}
 <h2><span class="num">3</span>推論とトレーニングフレームワーク — NVIDIAエコシステムに1:1で対応</h2>
 <p>これは2番目によく聞かれる質問である。<strong>「国産NPU上でvLLM / SGLangを実行できるか？コードを書き直す必要はあるか？」</strong> — 書き直す必要はない。</p>
 <div class="timeline">
-  <div class="tl-item"><div class="tl-date">推論フレームワーク</div><div class="tl-text"><strong>vLLM Ascend</strong> — 海外主流推論フレームワーク、Qwen3.5、GLM-4.7に既に対応</div></div>
-  <div class="tl-item"><div class="tl-date">推論フレームワーク</div><div class="tl-text"><strong>SGLang Ascend</strong> — Qwen3-Next-80B-A3Bに対応済み（8ヶ月前からサポート）</div></div>
-  <div class="tl-item"><div class="tl-date">推論エンジン</div><div class="tl-text"><strong>MindIE</strong>（ベンダー自社開発推論エンジン）— Qwen-Image-seriesが使用中</div></div>
+  <div class="tl-item"><div class="tl-date">推論フレームワーク</div><div class="tl-text"><strong>vLLM ASC</strong> — 海外主流推論フレームワーク、Qwen3.5、GLM-4.7に既に対応</div></div>
+  <div class="tl-item"><div class="tl-date">推論フレームワーク</div><div class="tl-text"><strong>SGLang ASC</strong> — Qwen3-Next-80B-A3Bに対応済み（8ヶ月前からサポート）</div></div>
+  <div class="tl-item"><div class="tl-date">推論エンジン</div><div class="tl-text"><strong>MindIE</strong>（ベンダー自社開発推論エンジン）— C1-M-Image-seriesが使用中</div></div>
   <div class="tl-item"><div class="tl-date">トレーニングフレームワーク</div><div class="tl-text"><strong>MindSpore-Lab</strong>（ベンダー自社開発トレーニング）— Qwen3-8BはMindSpore上で動作済み</div></div>
   <div class="tl-item"><div class="tl-date">エコシステム互換性</div><div class="tl-text"><strong>PyTorch-NPU</strong> — 既存のPyTorchコードを一切変更せずにYOLOv5/v10、PatchCore、WinCLIP、rapidOCRを実行可能</div></div>
-  <div class="tl-item hi"><div class="tl-date">ファインチューニング/アライメント</div><div class="tl-text"><strong>Ascend-SACT</strong> — ファインチューニング/アライメントツールチェーン、GLM-5シリーズで使用済み</div></div>
+  <div class="tl-item hi"><div class="tl-date">ファインチューニング/アライメント</div><div class="tl-text"><strong>ASC-SACT</strong> — ファインチューニング/アライメントツールチェーン、GLM-5シリーズで使用済み</div></div>
 </div>
 <p><strong>NVIDIAエコシステムへの1:1対応</strong>：トレーニング（MindSpore/PyTorch-NPU）から推論（vLLM/SGLang/MindIE）、ファインチューニング（SACT）まで、ツールチェーン全体が欠けることなく揃っている。</p>
 </div>
@@ -233,7 +233,7 @@ footer a:hover{text-decoration:underline}
 <tbody>
 <tr><td><span class="tg tg-m">汎用LLM</span></td><td>GLM-5/4.7 · Qwen3/3.5 · Gemma-4 · ある1B国産エッジモデル</td><td>⭐⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-r">コードLLM</span></td><td>Qwen3-Coder-480B-A35B（21.4Bアクティブ+W8A8+QuaRot）</td><td>⭐⭐⭐⭐⭐</td></tr>
-<tr><td><span class="tg tg-m">マルチモーダルVLM</span></td><td>Qwen3.5 VLM · Qwen-Image · z-image · HunyuanWorld（3D）</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td><span class="tg tg-m">マルチモーダルVLM</span></td><td>Qwen3.5 VLM · C1-M-Image · z-image · HunyuanWorld（3D）</td><td>⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-n">音声ASR/TTS</span></td><td>Qwen3-ASR-1.7B · whisper-large-v3-turbo · Kokoro-82M TTS</td><td>⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-n">視覚/OCR</span></td><td>YOLOv5/v10 · PatchCore · WinCLIP · rapidOCR · pix2struct-docvqa</td><td>⭐⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-r">業界特化</span></td><td>PatchCore産業用異常検知 · WinCLIPゼロショット産業用ビジョン</td><td>⭐⭐⭐（成長中）</td></tr>
@@ -260,7 +260,7 @@ footer a:hover{text-decoration:underline}
 <tr><td><strong>LLM APIサービス</strong></td><td>GLM-5-w4a8</td><td>24.6Kダウンロード、W4A8量子化でVRAM節約</td></tr>
 <tr><td><strong>コードアシスタント/Copilot</strong></td><td>Qwen3-Coder-480B-A35B-w8a8-QuaRot</td><td>480B MoE 21.4Bアクティブ+W8A8+QuaRotのトリプル最適化</td></tr>
 <tr><td><strong>RAG/文書インテリジェンス</strong></td><td>pix2struct-docvqa · hunyuan-ocr · rapidOCR-npu</td><td>OCR+文書VQA三点セット</td></tr>
-<tr><td><strong>産業用品質検査</strong></td><td>PatchCore · YOLOv10-Ascend · WinCLIP</td><td>産業用ビジョン三点セット、3日以内に一斉リリース</td></tr>
+<tr><td><strong>産業用品質検査</strong></td><td>PatchCore · YOLOv10-ASC · WinCLIP</td><td>産業用ビジョン三点セット、3日以内に一斉リリース</td></tr>
 <tr><td><strong>エージェント高QPSプラットフォーム</strong></td><td>Qwen3.5-397B-A17B-w8a8-mtp</td><td>397B MoE+W8A8+MTPのトリプル最適化</td></tr>
 </tbody>
 </table>
@@ -272,7 +272,7 @@ footer a:hover{text-decoration:underline}
   <ul>
     <li><strong>国産AIアクセラレーターはNVIDIAの「格下げ代替品」ではない</strong> — 完全な量子化スタック（INT4/INT8/QuaRot/MTP）、vLLM/SGLang互換、6841モデルの蓄積を持つ成熟したエコシステムが存在する</li>
     <li><strong>量子化スタックは整備済み</strong>：W4A8（24.6Kダウンロードで検証済み）、W8A8（397B MoE+MTP）</li>
-    <li><strong>推論フレームワークはNVIDIAと1:1対応</strong>：PyTorch-NPU（変更ゼロ）、vLLM Ascend、SGLang Ascend、MindIE</li>
+    <li><strong>推論フレームワークはNVIDIAと1:1対応</strong>：PyTorch-NPU（変更ゼロ）、vLLM ASC、SGLang ASC、MindIE</li>
     <li>長期的なTCO最適化と単一供給元リスク回避が必要な顧客にとって、<strong>2026年は真剣に評価すべきウィンドウ期間である</strong></li>
   </ul>
 </div>
@@ -302,7 +302,7 @@ footer a:hover{text-decoration:underline}
 <div class="related-grid">
 <a class="rel-card" href="domestic-maas-token-wars-2026.html"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80" alt="MaaS"><div class="rel-card-body"><h4>国内MaaS大戦2026</h4><p>CodingモデルQ1で83%値上げ、同時に呼出量400%増、動画モデル月間収益10億突破</p><span class="rel-card-tag">MaaS</span></div></a>
 <a class="rel-card" href="token-economy-2026.html"><img src="https://images.unsplash.com/photo-1611974789855-9c702756b717?w=600&q=80" alt="Token"><div class="rel-card-body"><h4>Tokenエコノミーのこの一年</h4><p>2025年初の1.2%から2026年の61%へ、中国オープンソースモデルのOpenRouterシェアが爆発的成長</p><span class="rel-card-tag">Token Economy</span></div></a>
-<a class="rel-card" href="china-internet-ai-capabilities-2025.html"><img src="https://images.unsplash.com/photo-1547981609-4b6b1a8f0c7a?w=600&q=80" alt="China AI"><div class="rel-card-body"><h4>2025中国インターネット主要企業AI能力深度洞察</h4><p>ByteDance、Alibaba、Tencent、幻方——AI at Work、AI in Products、Building AI SOTAの三つの次元から分解</p><span class="rel-card-tag">Deep Report</span></div></a>
+<a class="rel-card" href="china-internet-ai-capabilities-2025.html"><img src="https://images.unsplash.com/photo-1547981609-4b6b1a8f0c7a?w=600&q=80" alt="China AI"><div class="rel-card-body"><h4>2025中国インターネット主要企業AI能力深度洞察</h4><p>C3、C1、C2、幻方——AI at Work、AI in Products、Building AI SOTAの三つの次元から分解</p><span class="rel-card-tag">Deep Report</span></div></a>
 </div>
 </div>
 

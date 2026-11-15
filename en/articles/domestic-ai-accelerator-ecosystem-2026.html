@@ -212,12 +212,12 @@ footer a:hover{text-decoration:underline}
 <h2><span class="num">3</span>Inference and Training Frameworks — 1:1 Paralleling the NVIDIA Ecosystem</h2>
 <p>This is the second most-asked question: <strong>"Can I run vLLM / SGLang on domestic NPUs? Do I need to rewrite code?"</strong> — No rewriting needed.</p>
 <div class="timeline">
-  <div class="tl-item"><div class="tl-date">Inference Framework</div><div class="tl-text"><strong>vLLM Ascend</strong> — mainstream inference framework, already adapted for Qwen3.5 and GLM-4.7</div></div>
-  <div class="tl-item"><div class="tl-date">Inference Framework</div><div class="tl-text"><strong>SGLang Ascend</strong> — Qwen3-Next-80B-A3B adapted (supported since 8 months ago)</div></div>
-  <div class="tl-item"><div class="tl-date">Inference Engine</div><div class="tl-text"><strong>MindIE</strong> (in-house inference engine) — used by Qwen-Image-series</div></div>
+  <div class="tl-item"><div class="tl-date">Inference Framework</div><div class="tl-text"><strong>vLLM ASC</strong> — mainstream inference framework, already adapted for Qwen3.5 and GLM-4.7</div></div>
+  <div class="tl-item"><div class="tl-date">Inference Framework</div><div class="tl-text"><strong>SGLang ASC</strong> — Qwen3-Next-80B-A3B adapted (supported since 8 months ago)</div></div>
+  <div class="tl-item"><div class="tl-date">Inference Engine</div><div class="tl-text"><strong>MindIE</strong> (in-house inference engine) — used by C1-M-Image-series</div></div>
   <div class="tl-item"><div class="tl-date">Training Framework</div><div class="tl-text"><strong>MindSpore-Lab</strong> (in-house training) — Qwen3-8B already running on MindSpore</div></div>
   <div class="tl-item"><div class="tl-date">Ecosystem Compatibility</div><div class="tl-text"><strong>PyTorch-NPU</strong> — existing PyTorch code runs YOLOv5/v10, PatchCore, WinCLIP, rapidOCR with zero changes</div></div>
-  <div class="tl-item hi"><div class="tl-date">Fine-tuning/Alignment</div><div class="tl-text"><strong>Ascend-SACT</strong> — fine-tuning/alignment toolkit, used by GLM-5 series</div></div>
+  <div class="tl-item hi"><div class="tl-date">Fine-tuning/Alignment</div><div class="tl-text"><strong>ASC-SACT</strong> — fine-tuning/alignment toolkit, used by GLM-5 series</div></div>
 </div>
 <p><strong>One-to-one correspondence with the NVIDIA ecosystem</strong>: From training (MindSpore/PyTorch-NPU) to inference (vLLM/SGLang/MindIE) to fine-tuning (SACT), the whole toolchain is complete.</p>
 </div>
@@ -235,7 +235,7 @@ footer a:hover{text-decoration:underline}
 <tbody>
 <tr><td><span class="tg tg-m">General LLM</span></td><td>GLM-5/4.7 · Qwen3/3.5 · Gemma-4 · a 1B domestic edge model</td><td>⭐⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-r">Code LLM</span></td><td>Qwen3-Coder-480B-A35B (21.4B activated + W8A8 + QuaRot)</td><td>⭐⭐⭐⭐⭐</td></tr>
-<tr><td><span class="tg tg-m">Multimodal VLM</span></td><td>Qwen3.5 VLM · Qwen-Image · z-image · HunyuanWorld (3D)</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td><span class="tg tg-m">Multimodal VLM</span></td><td>Qwen3.5 VLM · C1-M-Image · z-image · HunyuanWorld (3D)</td><td>⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-n">Speech ASR/TTS</span></td><td>Qwen3-ASR-1.7B · whisper-large-v3-turbo · Kokoro-82M TTS</td><td>⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-n">Vision/OCR</span></td><td>YOLOv5/v10 · PatchCore · WinCLIP · rapidOCR · pix2struct-docvqa</td><td>⭐⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-r">Vertical Industry</span></td><td>PatchCore industrial anomaly detection · WinCLIP zero-shot industrial vision</td><td>⭐⭐⭐ (growing)</td></tr>
@@ -262,7 +262,7 @@ footer a:hover{text-decoration:underline}
 <tr><td><strong>LLM API service</strong></td><td>GLM-5-w4a8</td><td>24.6K downloads, W4A8 quantization saves memory</td></tr>
 <tr><td><strong>Code assistant/Copilot</strong></td><td>Qwen3-Coder-480B-A35B-w8a8-QuaRot</td><td>480B MoE 21.4B activated + W8A8 + QuaRot triple optimization</td></tr>
 <tr><td><strong>RAG / document intelligence</strong></td><td>pix2struct-docvqa · hunyuan-ocr · rapidOCR-npu</td><td>OCR + document VQA trifecta</td></tr>
-<tr><td><strong>Industrial quality inspection</strong></td><td>PatchCore · YOLOv10-Ascend · WinCLIP</td><td>Industrial vision trifecta, all released within 3 days</td></tr>
+<tr><td><strong>Industrial quality inspection</strong></td><td>PatchCore · YOLOv10-ASC · WinCLIP</td><td>Industrial vision trifecta, all released within 3 days</td></tr>
 <tr><td><strong>High-QPS Agent platform</strong></td><td>Qwen3.5-397B-A17B-w8a8-mtp</td><td>397B MoE + W8A8 + MTP triple optimization</td></tr>
 </tbody>
 </table>
@@ -274,7 +274,7 @@ footer a:hover{text-decoration:underline}
   <ul>
     <li><strong>China AI accelerators are not a “downgraded” NVIDIA alternative</strong> — they have a complete quantization stack (INT4/INT8/QuaRot/MTP), vLLM/SGLang compatibility, and a mature ecosystem with 6,841 models</li>
     <li><strong>Quantization stack is ready</strong>: W4A8 (validated by 24.6K downloads), W8A8 (397B MoE + MTP)</li>
-    <li><strong>Inference frameworks mirror NVIDIA 1:1</strong>: PyTorch-NPU (zero changes), vLLM Ascend, SGLang Ascend, MindIE</li>
+    <li><strong>Inference frameworks mirror NVIDIA 1:1</strong>: PyTorch-NPU (zero changes), vLLM ASC, SGLang ASC, MindIE</li>
     <li>For customers requiring long-term TCO optimization and wanting to avoid single-supplier risk, <strong>2026 is the window for serious evaluation</strong></li>
   </ul>
 </div>
@@ -305,7 +305,7 @@ footer a:hover{text-decoration:underline}
 <div class="related-grid">
 <a class="rel-card" href="domestic-maas-token-wars-2026.html"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80" alt="MaaS"><div class="rel-card-body"><h4>China MaaS Wars 2026</h4><p>Coding model prices rose 83% in Q1 while call volume jumped 400%; video models hit monthly revenue of over 1 billion yuan</p><span class="rel-card-tag">MaaS</span></div></a>
 <a class="rel-card" href="token-economy-2026.html"><img src="https://images.unsplash.com/photo-1611974789855-9c702756b717?w=600&q=80" alt="Token"><div class="rel-card-body"><h4>The Token Economy This Year</h4><p>From 1.2% in early 2025 to 61% in 2026, China’s open-source models exploded in share on OpenRouter</p><span class="rel-card-tag">Token Economy</span></div></a>
-<a class="rel-card" href="china-internet-ai-capabilities-2025.html"><img src="https://images.unsplash.com/photo-1547981609-4b6b1a8f0c7a?w=600&q=80" alt="China AI"><div class="rel-card-body"><h4>2025 Deep Insight: AI Capabilities of China’s Top Internet Companies</h4><p>ByteDance, Alibaba, Tencent, High-Flyer — deconstructed across AI at Work, AI in Products, and Building AI SOTA</p><span class="rel-card-tag">Deep Report</span></div></a>
+<a class="rel-card" href="china-internet-ai-capabilities-2025.html"><img src="https://images.unsplash.com/photo-1547981609-4b6b1a8f0c7a?w=600&q=80" alt="China AI"><div class="rel-card-body"><h4>2025 Deep Insight: AI Capabilities of China’s Top Internet Companies</h4><p>C3, C1, C2, High-Flyer — deconstructed across AI at Work, AI in Products, and Building AI SOTA</p><span class="rel-card-tag">Deep Report</span></div></a>
 </div>
 </div>
 

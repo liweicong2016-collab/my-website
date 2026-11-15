@@ -210,12 +210,12 @@ footer a:hover{text-decoration:underline}
 <h2><span class="num">3</span>Khung suy luận và huấn luyện — Đối đầu 1:1 với hệ sinh thái NVIDIA</h2>
 <p>Đây là câu hỏi thường gặp thứ hai: <strong>"Trên NPU nội địa có chạy được vLLM / SGLang không? Có phải viết lại mã không?"</strong> — Không cần viết lại.</p>
 <div class="timeline">
-  <div class="tl-item"><div class="tl-date">Khung suy luận</div><div class="tl-text"><strong>vLLM Ascend</strong> — Khung suy luận chủ đạo ở nước ngoài, đã có Qwen3.5, GLM-4.7 thích ứng</div></div>
-  <div class="tl-item"><div class="tl-date">Khung suy luận</div><div class="tl-text"><strong>SGLang Ascend</strong> — Qwen3-Next-80B-A3B đã thích ứng (đã hỗ trợ từ 8 tháng trước)</div></div>
-  <div class="tl-item"><div class="tl-date">Công cụ suy luận</div><div class="tl-text"><strong>MindIE</strong> (công cụ suy luận tự phát triển của nhà sản xuất) — Qwen-Image-series đang sử dụng</div></div>
+  <div class="tl-item"><div class="tl-date">Khung suy luận</div><div class="tl-text"><strong>vLLM ASC</strong> — Khung suy luận chủ đạo ở nước ngoài, đã có Qwen3.5, GLM-4.7 thích ứng</div></div>
+  <div class="tl-item"><div class="tl-date">Khung suy luận</div><div class="tl-text"><strong>SGLang ASC</strong> — Qwen3-Next-80B-A3B đã thích ứng (đã hỗ trợ từ 8 tháng trước)</div></div>
+  <div class="tl-item"><div class="tl-date">Công cụ suy luận</div><div class="tl-text"><strong>MindIE</strong> (công cụ suy luận tự phát triển của nhà sản xuất) — C1-M-Image-series đang sử dụng</div></div>
   <div class="tl-item"><div class="tl-date">Khung huấn luyện</div><div class="tl-text"><strong>MindSpore-Lab</strong> (huấn luyện tự phát triển của nhà sản xuất) — Qwen3-8B đã chạy thông trên MindSpore</div></div>
   <div class="tl-item"><div class="tl-date">Tương thích hệ sinh thái</div><div class="tl-text"><strong>PyTorch-NPU</strong> — Mã PyTorch hiện có chạy YOLOv5/v10, PatchCore, WinCLIP, rapidOCR với 0 thay đổi</div></div>
-  <div class="tl-item hi"><div class="tl-date">Tinh chỉnh/Căn chỉnh</div><div class="tl-text"><strong>Ascend-SACT</strong> — Chuỗi công cụ tinh chỉnh/căn chỉnh, dòng GLM-5 đã sử dụng</div></div>
+  <div class="tl-item hi"><div class="tl-date">Tinh chỉnh/Căn chỉnh</div><div class="tl-text"><strong>ASC-SACT</strong> — Chuỗi công cụ tinh chỉnh/căn chỉnh, dòng GLM-5 đã sử dụng</div></div>
 </div>
 <p><strong>Đối đầu 1:1 với hệ sinh thái NVIDIA</strong>: Từ huấn luyện (MindSpore/PyTorch-NPU) đến suy luận (vLLM/SGLang/MindIE) đến tinh chỉnh (SACT), toàn bộ chuỗi công cụ không thiếu vị trí nào.</p>
 </div>
@@ -233,7 +233,7 @@ footer a:hover{text-decoration:underline}
 <tbody>
 <tr><td><span class="tg tg-m">LLM đa năng</span></td><td>GLM-5/4.7 · Qwen3/3.5 · Gemma-4 · Một mô hình biên 1B nội địa</td><td>⭐⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-r">LLM mã nguồn</span></td><td>Qwen3-Coder-480B-A35B (21.4B tham số kích hoạt+W8A8+QuaRot)</td><td>⭐⭐⭐⭐⭐</td></tr>
-<tr><td><span class="tg tg-m">VLM đa phương thức</span></td><td>Qwen3.5 VLM · Qwen-Image · z-image · HunyuanWorld (3D)</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td><span class="tg tg-m">VLM đa phương thức</span></td><td>Qwen3.5 VLM · C1-M-Image · z-image · HunyuanWorld (3D)</td><td>⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-n">Giọng nói ASR/TTS</span></td><td>Qwen3-ASR-1.7B · whisper-large-v3-turbo · Kokoro-82M TTS</td><td>⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-n">Thị giác/OCR</span></td><td>YOLOv5/v10 · PatchCore · WinCLIP · rapidOCR · pix2struct-docvqa</td><td>⭐⭐⭐⭐⭐</td></tr>
 <tr><td><span class="tg tg-r">Dọc ngành</span></td><td>PatchCore phát hiện bất thường công nghiệp · WinCLIP thị giác công nghiệp zero-shot</td><td>⭐⭐⭐ (đang tăng trưởng)</td></tr>
@@ -260,7 +260,7 @@ footer a:hover{text-decoration:underline}
 <tr><td><strong>Dịch vụ LLM API</strong></td><td>GLM-5-w4a8</td><td>24,6K lượt tải, lượng tử hóa W4A8 tiết kiệm VRAM</td></tr>
 <tr><td><strong>Trợ lý mã nguồn/Copilot</strong></td><td>Qwen3-Coder-480B-A35B-w8a8-QuaRot</td><td>480B MoE 21.4B kích hoạt + W8A8 + QuaRot tối ưu ba lớp</td></tr>
 <tr><td><strong>RAG/Tài liệu thông minh</strong></td><td>pix2struct-docvqa · hunyuan-ocr · rapidOCR-npu</td><td>Bộ ba OCR + VQA tài liệu</td></tr>
-<tr><td><strong>Kiểm tra chất lượng công nghiệp</strong></td><td>PatchCore · YOLOv10-Ascend · WinCLIP</td><td>Bộ ba thị giác công nghiệp, đồng loạt ra mắt trong 3 ngày</td></tr>
+<tr><td><strong>Kiểm tra chất lượng công nghiệp</strong></td><td>PatchCore · YOLOv10-ASC · WinCLIP</td><td>Bộ ba thị giác công nghiệp, đồng loạt ra mắt trong 3 ngày</td></tr>
 <tr><td><strong>Nền tảng Agent QPS cao</strong></td><td>Qwen3.5-397B-A17B-w8a8-mtp</td><td>397B MoE + W8A8 + MTP tối ưu ba lớp</td></tr>
 </tbody>
 </table>
@@ -272,7 +272,7 @@ footer a:hover{text-decoration:underline}
   <ul>
     <li><strong>AI Accelerator nội địa không phải là "thay thế hạ cấp" cho NVIDIA</strong> — Có ngăn xếp lượng tử hóa hoàn chỉnh (INT4/INT8/QuaRot/MTP), tương thích vLLM/SGLang, hệ sinh thái trưởng thành với 6841 mô hình được tích lũy</li>
     <li><strong>Ngăn xếp lượng tử hóa đã sẵn sàng</strong>: W4A8 (24,6K lượt tải xác minh), W8A8 (397B MoE+MTP)</li>
-    <li><strong>Khung suy luận đối đầu 1:1 với NVIDIA</strong>: PyTorch-NPU (0 thay đổi), vLLM Ascend, SGLang Ascend, MindIE</li>
+    <li><strong>Khung suy luận đối đầu 1:1 với NVIDIA</strong>: PyTorch-NPU (0 thay đổi), vLLM ASC, SGLang ASC, MindIE</li>
     <li>Đối với khách hàng cần tối ưu TCO dài hạn, cần tránh rủi ro phụ thuộc nguồn cung đơn lẻ, <strong>năm 2026 là cửa sổ đánh giá nghiêm túc</strong></li>
   </ul>
 </div>
@@ -302,7 +302,7 @@ footer a:hover{text-decoration:underline}
 <div class="related-grid">
 <a class="rel-card" href="domestic-maas-token-wars-2026.html"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80" alt="MaaS"><div class="rel-card-body"><h4>Cuộc chiến MaaS nội địa 2026</h4><p>Mô hình Coding tăng giá 83% trong Q1 nhưng lượng gọi tăng 400%, mô hình video thu nhập một tháng vượt 1 tỷ nhân dân tệ</p><span class="rel-card-tag">MaaS</span></div></a>
 <a class="rel-card" href="token-economy-2026.html"><img src="https://images.unsplash.com/photo-1611974789855-9c702756b717?w=600&q=80" alt="Token"><div class="rel-card-body"><h4>Năm của Token Economy</h4><p>Từ 1,2% đầu năm 2025 đến 61% năm 2026, thị phần mô hình mã nguồn mở Trung Quốc trên OpenRouter tăng trưởng bùng nổ</p><span class="rel-card-tag">Token Economy</span></div></a>
-<a class="rel-card" href="china-internet-ai-capabilities-2025.html"><img src="https://images.unsplash.com/photo-1547981609-4b6b1a8f0c7a?w=600&q=80" alt="China AI"><div class="rel-card-body"><h4>Phân tích sâu về năng lực AI của các doanh nghiệp Internet hàng đầu Trung Quốc năm 2025</h4><p>ByteDance, Alibaba, Tencent, Magic Square — phân tích theo ba khía cạnh: AI at Work, AI in Products, Building AI SOTA</p><span class="rel-card-tag">Deep Report</span></div></a>
+<a class="rel-card" href="china-internet-ai-capabilities-2025.html"><img src="https://images.unsplash.com/photo-1547981609-4b6b1a8f0c7a?w=600&q=80" alt="China AI"><div class="rel-card-body"><h4>Phân tích sâu về năng lực AI của các doanh nghiệp Internet hàng đầu Trung Quốc năm 2025</h4><p>C3, C1, C2, Magic Square — phân tích theo ba khía cạnh: AI at Work, AI in Products, Building AI SOTA</p><span class="rel-card-tag">Deep Report</span></div></a>
 </div>
 </div>
 
